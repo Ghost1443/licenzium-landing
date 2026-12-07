@@ -328,21 +328,21 @@ html.modal-open{overflow:hidden}
 .sit-card__btn{margin-top:auto;width:100%;white-space:normal;text-align:center}
 .classes{border-top:1px solid var(--line)}
 
-/* Отзывы */
+/* Отзывы: сообщения клиентов */
 .reviews{background:var(--navy-950)}
-.reviews__grid{margin-top:40px;columns:2;column-gap:16px}
-.review{break-inside:avoid;margin:0 0 16px;padding:28px;background:var(--navy-900);border:1px solid var(--line);border-radius:var(--r-panel);display:flex;flex-direction:column;gap:16px}
-.review--featured{background:linear-gradient(180deg,#1d3b63,var(--navy-900));border-color:rgb(227 192 124 / .35)}
-.review__top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.review__shot{width:100%;height:auto;border-radius:10px;background:#fff;box-shadow:0 14px 32px -14px rgb(2 8 18 / .7)}
+.reviews__grid{margin-top:40px;columns:2;column-gap:28px}
+.review{break-inside:avoid;margin:0 0 28px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:start}
+.review__avatar{width:52px;height:52px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--navy-800);border:1px solid var(--line-strong);color:var(--silver);font-size:24px}
+.review__avatar--initials{background:linear-gradient(180deg,#efd498,var(--gold-deep));border-color:transparent;color:var(--navy-950);font:700 1rem/1 var(--sans);letter-spacing:.02em}
+.review__body{display:flex;flex-direction:column;gap:10px;min-width:0}
+.review__bubble{position:relative;padding:18px 20px;background:var(--navy-850);border:1px solid var(--line-strong);border-radius:16px}
+.review__bubble::before{content:"";position:absolute;left:-7px;top:19px;width:12px;height:12px;background:var(--navy-850);border-left:1px solid var(--line-strong);border-bottom:1px solid var(--line-strong);transform:rotate(45deg);border-bottom-left-radius:2px}
+.review__bubble blockquote{margin:0;display:grid;gap:10px;color:var(--silver);font-size:.98rem;line-height:1.6}
+.review__stars{display:flex;gap:3px;margin-bottom:10px;color:var(--gold);font-size:1rem}
+.review figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding-left:4px}
+.review figcaption b{font-weight:600;font-size:.95rem}
+.review figcaption span{font-size:.86rem;color:var(--muted)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.review__stars{display:inline-flex;gap:3px;color:var(--gold);font-size:1.05rem}
-.review__source{font-size:.86rem;color:var(--muted)}
-.review__quote{width:32px;height:32px;color:var(--gold);opacity:.8}
-.review blockquote{margin:0;display:grid;gap:10px;color:var(--silver);font-size:.99rem;line-height:1.6}
-.review figcaption{display:flex;flex-direction:column;gap:2px;padding-top:14px;border-top:1px solid var(--line)}
-.review figcaption b{font-weight:600}
-.review figcaption span{font-size:.88rem;color:var(--muted)}
 
 /* Страница «Спасибо» */
 .thanks{min-height:calc(100dvh - var(--header) - 90px);display:flex;align-items:center;background:radial-gradient(900px 560px at 50% -20%,#40618a 0%,rgb(64 97 138 / 0) 70%),var(--navy-950)}
@@ -403,7 +403,9 @@ html.modal-open{overflow:hidden}
   .stats div+div{border-top:1px solid var(--line)}
   .adv,.result__grid,.steps-grid,.sit-grid{grid-template-columns:minmax(0,1fr)}
   .reviews__grid{columns:1}
-  .review{padding:22px}
+  .review{grid-template-columns:42px minmax(0,1fr);gap:10px}
+  .review__avatar{width:42px;height:42px;font-size:20px}
+  .review__bubble{padding:16px}
   .thanks__actions .btn{flex:1 1 100%}
   .section-cta{width:100%}
   .req-row{grid-template-columns:minmax(0,1fr);gap:14px}
