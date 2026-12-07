@@ -268,6 +268,21 @@
     var c = setErr(form.elements.consent, form.elements.consent.checked ? '' : 'Нужно ваше согласие, чтобы мы могли связаться.');
     return a && b && c;
   }
+  /* Цели Яндекс Метрики. Если счётчик не загрузился (блокировщик), продолжаем без цели. */
+  var YM_ID = 114887080;
+  function reachGoal(name, then) {
+    var called = false;
+    function next() { if (!called) { called = true; if (then) then(); } }
+    if (name && typeof window.ym === 'function') {
+      try { window.ym(YM_ID, 'reachGoal', name, {}, next); } catch (err) { /* счётчик недоступен */ }
+      if (then) setTimeout(next, 800); /* не ждём Метрику дольше 0,8 с перед переходом */
+    } else {
+      next();
+    }
+  }
+  /* После успешной отправки любой формы переходим на страницу «Спасибо» */
+  function toThanks() { location.href = 'thank'; }
+
   function resultHTML(title, text, demo) {
     return '<div class="result-msg" tabindex="-1">' + icon('seal-check') + '<h3>' + title + '</h3><p>' + text + '</p>' +
       (demo ? '<p class="demo">Демо-режим: заявка сформирована, но не отправлена. Укажите адрес обработчика в meta lead-endpoint в index.html.</p>' : '') + '</div>';
@@ -377,7 +392,10 @@
       if (cur < STEPS.length) {
         var chosen = form.querySelector('input[name="' + STEPS[cur].id + '"]:checked');
         form.querySelectorAll('[data-step]')[cur].querySelector('.err').textContent = chosen ? '' : 'Выберите вариант, чтобы продолжить.';
-        if (chosen) show(cur + 1, true);
+        if (chosen) {
+          reachGoal('qwiznum' + (cur + 1));
+          show(cur + 1, true);
+        }
         return;
       }
       if (!checkContacts(form) || form.elements.company_site.value) return;
@@ -386,10 +404,9 @@
         type: 'quiz', task: values('task'), waste: values('waste'), fleet: values('fleet'), ready: values('ready'),
         name: form.elements.name.value.trim(), phone: form.elements.phone.value.trim(),
         codes: state.list.map(function (c) { return { code: pretty(c), name: byCode(c).name }; })
-      }, btn, btn.querySelector('span'), form.elements.consent, function (demo) {
+      }, btn, btn.querySelector('span'), form.elements.consent, function () {
         done = true;
-        root.innerHTML = resultHTML('Заявка принята', 'Свяжемся с вами, уточним детали и подготовим расчёт.', demo);
-        root.firstChild.focus({ preventScroll: true });
+        reachGoal('qwizFinish', toThanks);
       });
     }
 
@@ -403,16 +420,17 @@
   /* Всплывающие окна */
   var callBody = $('callBody');
   var callTemplate = callBody.innerHTML;
+  var callGoal = 'zakazzvonka';
+  var callTopic = 'Заказать звонок';
   function bindCall() {
     var form = $('callForm');
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!checkContacts(form) || form.elements.company_site.value) return;
       var btn = form.querySelector('button[type="submit"]');
-      send({ type: 'callback', topic: $('callTitle').textContent, name: form.elements.name.value.trim(), phone: form.elements.phone.value.trim() },
-        btn, $('callSubmit'), form.elements.consent, function (demo) {
-          callBody.innerHTML = resultHTML('Спасибо, заявка принята', 'Перезвоним вам в течение нескольких минут.', demo);
-          callBody.firstChild.focus({ preventScroll: true });
+      send({ type: 'callback', topic: callTopic, name: form.elements.name.value.trim(), phone: form.elements.phone.value.trim() },
+        btn, $('callSubmit'), form.elements.consent, function () {
+          reachGoal(callGoal, toThanks);
         });
     });
   }
@@ -427,7 +445,11 @@
     if (kind === 'call') {
       callBody.innerHTML = callTemplate;
       bindCall();
-      var title = (trigger && trigger.dataset.callTitle) || 'Заказать звонок';
+      var data = (trigger && trigger.dataset) || {};
+      var title = data.callTitle || 'Заказать звонок';
+      /* Цель Метрики для этой кнопки: data-goal, по умолчанию «Заказать звонок». Пустой data-goal: без цели. */
+      callGoal = data.goal !== undefined ? data.goal : 'zakazzvonka';
+      callTopic = data.topic ? title + ': ' + data.topic : title;
       $('callTitle').textContent = title;
       $('callSubmit').textContent = title;
     } else {

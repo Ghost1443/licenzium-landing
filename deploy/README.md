@@ -22,7 +22,7 @@
 Из папки проекта. Команда загружает файлы и подставляет адрес отправки для сервера:
 
 ```bash
-tar -czf - index.html assets | ssh root@109.248.175.97 "tar -xzf - -C /var/www/licenzium && sed -i 's#<meta name=\"lead-endpoint\" content=\"[^\"]*\">#<meta name=\"lead-endpoint\" content=\"api/lead\">#' /var/www/licenzium/index.html"
+tar -czf - index.html thank.html assets | ssh root@109.248.175.97 "tar -xzf - -C /var/www/licenzium && sed -i 's#<meta name=\"lead-endpoint\" content=\"[^\"]*\">#<meta name=\"lead-endpoint\" content=\"api/lead\">#' /var/www/licenzium/index.html"
 ```
 
 ## Обновить сервис заявок
