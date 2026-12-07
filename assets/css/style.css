@@ -334,6 +334,8 @@ html.modal-open{overflow:hidden}
 .review{break-inside:avoid;margin:0 0 16px;padding:28px;background:var(--navy-900);border:1px solid var(--line);border-radius:var(--r-panel);display:flex;flex-direction:column;gap:16px}
 .review--featured{background:linear-gradient(180deg,#1d3b63,var(--navy-900));border-color:rgb(227 192 124 / .35)}
 .review__top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.review__shot{width:100%;height:auto;border-radius:10px;background:#fff;box-shadow:0 14px 32px -14px rgb(2 8 18 / .7)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .review__stars{display:inline-flex;gap:3px;color:var(--gold);font-size:1.05rem}
 .review__source{font-size:.86rem;color:var(--muted)}
 .review__quote{width:32px;height:32px;color:var(--gold);opacity:.8}
