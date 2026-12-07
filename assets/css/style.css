@@ -328,6 +328,20 @@ html.modal-open{overflow:hidden}
 .sit-card__btn{margin-top:auto;width:100%;white-space:normal;text-align:center}
 .classes{border-top:1px solid var(--line)}
 
+/* Отзывы */
+.reviews{background:var(--navy-950)}
+.reviews__grid{margin-top:40px;columns:2;column-gap:16px}
+.review{break-inside:avoid;margin:0 0 16px;padding:28px;background:var(--navy-900);border:1px solid var(--line);border-radius:var(--r-panel);display:flex;flex-direction:column;gap:16px}
+.review--featured{background:linear-gradient(180deg,#1d3b63,var(--navy-900));border-color:rgb(227 192 124 / .35)}
+.review__top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.review__stars{display:inline-flex;gap:3px;color:var(--gold);font-size:1.05rem}
+.review__source{font-size:.86rem;color:var(--muted)}
+.review__quote{width:32px;height:32px;color:var(--gold);opacity:.8}
+.review blockquote{margin:0;display:grid;gap:10px;color:var(--silver);font-size:.99rem;line-height:1.6}
+.review figcaption{display:flex;flex-direction:column;gap:2px;padding-top:14px;border-top:1px solid var(--line)}
+.review figcaption b{font-weight:600}
+.review figcaption span{font-size:.88rem;color:var(--muted)}
+
 /* Страница «Спасибо» */
 .thanks{min-height:calc(100dvh - var(--header) - 90px);display:flex;align-items:center;background:radial-gradient(900px 560px at 50% -20%,#40618a 0%,rgb(64 97 138 / 0) 70%),var(--navy-950)}
 .thanks__card{max-width:640px;margin-inline:auto;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}
@@ -386,6 +400,8 @@ html.modal-open{overflow:hidden}
   .stats div,.stats div+div{padding:22px 0;border-left:0}
   .stats div+div{border-top:1px solid var(--line)}
   .adv,.result__grid,.steps-grid,.sit-grid{grid-template-columns:minmax(0,1fr)}
+  .reviews__grid{columns:1}
+  .review{padding:22px}
   .thanks__actions .btn{flex:1 1 100%}
   .section-cta{width:100%}
   .req-row{grid-template-columns:minmax(0,1fr);gap:14px}
