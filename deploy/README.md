@@ -19,7 +19,13 @@
 
 ## Обновить сайт
 
-Из папки проекта. Команда загружает файлы и подставляет адрес отправки для сервера:
+Из папки проекта. Сначала проставьте версии стилям и скрипту, чтобы браузеры не показывали старый сайт из кэша:
+
+```bash
+python deploy/bust.py
+```
+
+Затем загрузите файлы (команда сама подставит адрес отправки для сервера):
 
 ```bash
 tar -czf - index.html thank.html assets | ssh root@109.248.175.97 "tar -xzf - -C /var/www/licenzium && sed -i 's#<meta name=\"lead-endpoint\" content=\"[^\"]*\">#<meta name=\"lead-endpoint\" content=\"api/lead\">#' /var/www/licenzium/index.html"
