@@ -2,6 +2,15 @@ Options -MultiViews -Indexes
 DirectoryIndex index.html
 
 RewriteEngine On
+
+# Основной адрес сайта: https://licenzium-consalt.ru (без www).
+# Хостинг принимает HTTPS на своём прокси и сообщает об этом заголовком X-Forwarded-Proto.
+RewriteCond %{HTTP_HOST} ^www\.licenzium-consalt\.ru$ [NC]
+RewriteRule ^ https://licenzium-consalt.ru%{REQUEST_URI} [R=301,L]
+RewriteCond %{HTTP_HOST} ^licenzium-consalt\.ru$ [NC]
+RewriteCond %{HTTP:X-Forwarded-Proto} !^https$ [NC]
+RewriteRule ^ https://licenzium-consalt.ru%{REQUEST_URI} [R=301,L]
+
 # Короткие адреса: /thank (страница «Спасибо») и /api/lead (приём заявок)
 RewriteRule ^thank/?$ thank.html [L]
 RewriteRule ^api/lead/?$ api/lead.php [L]
