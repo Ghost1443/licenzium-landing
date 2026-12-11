@@ -1,0 +1,18 @@
+Options -MultiViews -Indexes
+DirectoryIndex index.html
+
+RewriteEngine On
+# Короткие адреса: /thank (страница «Спасибо») и /api/lead (приём заявок)
+RewriteRule ^thank/?$ thank.html [L]
+RewriteRule ^api/lead/?$ api/lead.php [L]
+
+<IfModule mod_headers.c>
+  # HTML всегда перепроверяется, чтобы после обновления не показывалась старая версия
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # Стили, скрипты, шрифты и картинки кэшируются на неделю (у стилей и скрипта есть метки версий)
+  <FilesMatch "\.(css|js|woff2|webp|png|svg)$">
+    Header set Cache-Control "max-age=604800"
+  </FilesMatch>
+</IfModule>
