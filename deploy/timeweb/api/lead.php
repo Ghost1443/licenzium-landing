@@ -28,7 +28,14 @@ function clean(mixed $value, int $limit): string
 }
 
 $home = dirname(__DIR__, 2);
-$cfg = @include $home . '/licenzium-mail.php';
+/* Веб-PHP на хостинге видит только папку сайта, поэтому настройки лежат рядом: api/config.php
+   (закрыт от браузера в api/.htaccess и ничего не выводит). Запасной вариант: файл в домашней папке. */
+$cfgFile = is_file(__DIR__ . '/config.php') ? __DIR__ . '/config.php' : $home . '/licenzium-mail.php';
+/* PHP-кэш хостинга может держать старую версию настроек: перечитываем файл каждый раз */
+if (function_exists('opcache_invalidate')) {
+    @opcache_invalidate($cfgFile, true);
+}
+$cfg = @include $cfgFile;
 if (!is_array($cfg) || empty($cfg['user']) || empty($cfg['password'])) {
     reply(503, false, 'mail is not configured');
 }
