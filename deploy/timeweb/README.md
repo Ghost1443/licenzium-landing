@@ -8,7 +8,7 @@
 | Файлы сайта | `~/public_html/` |
 | Короткие адреса `/thank`, `/api/lead`, кэширование | `~/public_html/.htaccess` (копия: `deploy/timeweb/.htaccess`) |
 | Приём заявок и отправка на почту | `~/public_html/api/lead.php` (копия: `deploy/timeweb/api/lead.php`) |
-| Настройки почты с паролем | `~/licenzium-mail.php`, вне папки сайта, доступ только владельцу |
+| Настройки почты с паролем | `~/public_html/api/config.php`: закрыт от браузера в `api/.htaccess` и ничего не выводит. Веб-PHP хостинга видит только `public_html`, поэтому файл лежит там |
 
 Заявки отправляются через smtp.mail.ru (порт 465) от имени licenzkonsalt@mail.ru с паролем для внешнего приложения.
 
@@ -17,7 +17,7 @@
 В консоли SSH:
 
 ```bash
-nano ~/licenzium-mail.php
+nano ~/public_html/api/config.php
 ```
 
 Вставьте пароль для внешнего приложения Mail.ru между кавычками в строке `'password' => '',` и сохраните (Ctrl+O, Enter, Ctrl+X).
