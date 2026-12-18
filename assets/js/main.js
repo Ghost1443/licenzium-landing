@@ -67,6 +67,34 @@
   function icon(n) { return '<svg class="i" aria-hidden="true"><use href="#i-' + n + '"/></svg>'; }
   function norm(s) { return s.toLowerCase().replace(/ё/g, 'е'); }
 
+  /* Маска телефона: +7 (900) 123-45-67. Работает для всех полей type="tel", в том числе созданных позже. */
+  function phoneDigits(v) {
+    var d = String(v).replace(/\D/g, '');
+    if (!d) return '';
+    if (d.charAt(0) === '8') d = '7' + d.slice(1);
+    else if (d.charAt(0) !== '7') d = '7' + d;
+    return d.slice(0, 11);
+  }
+  function formatPhone(d) {
+    if (!d) return '';
+    var r = '+7';
+    if (d.length > 1) r += ' (' + d.slice(1, 4);
+    if (d.length >= 4) r += ')';
+    if (d.length > 4) r += ' ' + d.slice(4, 7);
+    if (d.length > 7) r += '-' + d.slice(7, 9);
+    if (d.length > 9) r += '-' + d.slice(9, 11);
+    return r;
+  }
+  document.addEventListener('input', function (e) {
+    var el = e.target;
+    if (!el.matches || !el.matches('input[type="tel"]')) return;
+    var d = phoneDigits(el.value);
+    /* Стёрли скобку, пробел или дефис: стираем и цифру перед ним, иначе маска вернёт символ обратно */
+    if (e.inputType && e.inputType.indexOf('delete') === 0 && d === (el.getAttribute('data-digits') || '')) d = d.slice(0, -1);
+    el.value = formatPhone(d);
+    el.setAttribute('data-digits', d);
+  });
+
   /* Меню */
   var toggle = document.querySelector('.menu-toggle');
   var nav = $('nav');
@@ -342,7 +370,7 @@
         }).join('') +
         '<fieldset data-step hidden><legend tabindex="-1">Куда отправить расчёт?</legend>' +
           '<div class="form-group"><label for="' + uid + 'n">Имя</label><input class="input" id="' + uid + 'n" name="name" autocomplete="name" placeholder="Как к вам обращаться"><p class="err" role="alert"></p></div>' +
-          '<div class="form-group"><label for="' + uid + 'p">Телефон</label><input class="input" id="' + uid + 'p" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 900 123-45-67"><p class="err" role="alert"></p></div>' +
+          '<div class="form-group"><label for="' + uid + 'p">Телефон</label><input class="input" id="' + uid + 'p" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (900) 123-45-67" maxlength="18"><p class="err" role="alert"></p></div>' +
           '<input class="hp" type="text" name="company_site" tabindex="-1" autocomplete="off" aria-hidden="true">' +
           '<p class="attached" hidden></p>' +
           '<div class="form-group"><label class="consent"><input type="checkbox" name="consent"><span>Согласен на обработку персональных данных для подготовки расчёта</span></label><p class="err" role="alert"></p></div>' +
