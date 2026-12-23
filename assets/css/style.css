@@ -353,6 +353,17 @@ html.modal-open{overflow:hidden}
 .thanks__actions .i{color:var(--gold)}
 .thanks__actions .btn--gold .i{color:inherit}
 
+/* Кнопка звонка Envybox. Виджет ставит её правый нижний край на 85% ширины и высоты экрана, и на широких мониторах
+   она уезжает к центру. Внутрь виджета стилями не попасть, поэтому сдвигаем его контейнер на остаток до угла.
+   Если поменять положение кнопки в кабинете Envybox, поправьте здесь 85vw и 85vh.
+   На телефонах правило не нужно: там 15% экрана и так близко к краю.
+   Пока открыто окно виджета (он сам ставит html overflow:hidden), правило не действует. */
+html{--cbk-gap:28px;--cbk-scale:.72}
+@media (min-width:641px){
+  html:not([style*="overflow"]) > body > div[style="z-index: 2147483647;"]{display:block;position:fixed;left:calc(100% - 85vw - var(--cbk-gap));top:calc(100% - 85vh - var(--cbk-gap));width:0;height:0;transform:scale(var(--cbk-scale));transform-origin:85vw 85vh}
+}
+@media (max-width:960px){html{--cbk-gap:16px;--cbk-scale:.64}}
+
 /* Появление при прокрутке */
 .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .js .reveal.is-in{opacity:1;transform:none}
