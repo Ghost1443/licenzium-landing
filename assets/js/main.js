@@ -67,7 +67,7 @@
   function icon(n) { return '<svg class="i" aria-hidden="true"><use href="#i-' + n + '"/></svg>'; }
   function norm(s) { return s.toLowerCase().replace(/ё/g, 'е'); }
 
-  /* Маска телефона: +7 (900) 123-45-67. Работает для всех полей type="tel", в том числе созданных позже. */
+  /* Маска телефона: +7 (900) 123-45-67. Только поля форм сайта (класс input): у виджета Envybox своя маска. */
   function phoneDigits(v) {
     var d = String(v).replace(/\D/g, '');
     if (!d) return '';
@@ -87,7 +87,7 @@
   }
   document.addEventListener('input', function (e) {
     var el = e.target;
-    if (!el.matches || !el.matches('input[type="tel"]')) return;
+    if (!el.matches || !el.matches('input.input[type="tel"]')) return;
     var d = phoneDigits(el.value);
     /* Стёрли скобку, пробел или дефис: стираем и цифру перед ним, иначе маска вернёт символ обратно */
     if (e.inputType && e.inputType.indexOf('delete') === 0 && d === (el.getAttribute('data-digits') || '')) d = d.slice(0, -1);

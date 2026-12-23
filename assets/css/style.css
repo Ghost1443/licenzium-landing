@@ -365,6 +365,19 @@ html.modal-open{overflow:hidden}
   .adv{grid-template-columns:repeat(2,minmax(0,1fr))}
   .req-row{grid-template-columns:120px minmax(0,1fr) minmax(0,1fr)}
 }
+/* Номер телефона в шапке целиком виден только на широких экранах, уже остаётся иконка */
+@media (max-width:1270px){
+  .phone span{display:none}
+  .phone{width:44px;height:44px;justify-content:center;border:1px solid var(--line-strong);border-radius:var(--r-btn)}
+}
+/* Шапка с шестью пунктами не помещается на планшетах и узких ноутбуках: меню сворачивается раньше остальной сетки */
+@media (max-width:1140px){
+  .site-header__row{justify-content:space-between}
+  .menu-toggle{display:inline-flex}
+  .nav{position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;padding:8px clamp(16px,4vw,40px) 16px;background:var(--navy-950);border-bottom:1px solid var(--line-strong);display:none}
+  .nav.is-open{display:flex}
+  .nav a{padding:13px 0;font-size:1.05rem}
+}
 @media (max-width:960px){
   :root{--header:64px}
   .site-header__row{gap:12px;justify-content:space-between}
